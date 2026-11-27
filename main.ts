@@ -1,24 +1,19 @@
-// The one word my ex would use to describe me, written to /output/entry.txt.
-// Node 22, standard library only; MAKEFUN_OUTPUT_DIR stands in for /output
-// outside the grader. The output is byte-identical on every run.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// One word from your ex, written down before it can be unsent.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const LINE = 'expensive';
+const word = "Ghosted";
 
-// The competition gate for this entry: exactly one word, at most 24 characters.
-const LIMIT = 24;
-
-function checkEntry(line: string, limit: number): void {
-  if (line.length > limit || line.trim().split(/\s+/).length !== 1) {
-    console.error('entry must be exactly one word under the limit');
-    process.exit(1);
-  }
+function screenWord(entry: string): void {
+  if (/\s/.test(entry)) throw new Error("your ex only left one word");
+  if (!/^[A-Za-z]+$/.test(entry)) throw new Error("letters only, no punctuation drama");
+  if (entry.length < 2) throw new Error("that is barely a word");
 }
 
-checkEntry(LINE, LIMIT);
+screenWord(word);
 
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), LINE, 'utf8');
-// Deliberately no trailing newline: entry.txt holds only the one word itself, nothing extra.
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), word, "utf8");
+
+// Closing note: one word, and the typing dots never came back.
